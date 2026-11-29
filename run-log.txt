@@ -1,4 +1,4 @@
-run: 2026-11-29T11:58Z (schedule)
+run: 2026-11-29T17:56Z (schedule)
 ANA login OK
 manaus (14990000)
   31 days, 2025-01-01 to 2026-11-29, latest 15.85 m, 24h 0.0
