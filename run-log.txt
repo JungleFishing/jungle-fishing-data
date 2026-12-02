@@ -1,16 +1,10 @@
-run: 2026-12-02T13:21Z (schedule)
-    ANA busy (HTTP 504), retrying in 20s
+run: 2026-12-02T19:13Z (schedule)
 ANA login OK
 manaus (14990000)
-    ANA busy (HTTP 504), retrying in 20s
-    ANA busy (HTTP 504), retrying in 60s
-    ANA busy (HTTP 503), retrying in 180s
-    2026-12-02: HTTP 503 {"_error": "<html>\r\n  <head>\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\r\n\r\n    <style type=\"text/css\">\r\n      body {\r\n        font-family: \"Helvetica 
-  no data this run, keeping previous values
+  31 days, 2025-01-01 to 2026-12-02, latest 15.83 m, 24h -0.01
 barcelos (14480002)
-    ANA busy (HTTP 503), retrying in 20s
   25 days, 2025-01-01 to 2026-12-02, latest 2.51 m, 24h 0.0
 saogabriel (14330000)
-  31 days, 2025-01-01 to 2026-12-02, latest 7.51 m, 24h 0.11
+  31 days, 2025-01-01 to 2026-12-02, latest 7.53 m, 24h 0.13
 santamaria (14790000)
   28 days, 2025-01-01 to 2026-11-29, latest 2.7 m, 24h 0.03
