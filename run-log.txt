@@ -1,4 +1,10 @@
-run: 2026-12-14T02:29Z (schedule)
-    ANA busy (HTTP 503), retrying in 20s
-    ANA busy (HTTP 503), retrying in 60s
-ANA login failed (HTTP 429): {"_error": "{\"timestamp\":\"2026-12-14T02:30:41.765+00:00\",\"status\":429,\"error\":\"Too Many Requests\",\"path\":\"/hidrowebservice/EstacoesTelemetricas/OAUth/v1\"}"}
+run: 2026-12-14T07:03Z (schedule)
+ANA login OK
+manaus (14990000)
+  31 days, 2025-01-01 to 2026-12-14, latest 16.34 m, 24h 0.09
+barcelos (14480002)
+  28 days, 2025-01-01 to 2026-12-14, latest 3.11 m, 24h 0.04
+saogabriel (14330000)
+  31 days, 2025-01-01 to 2026-12-14, latest 9.5 m, 24h 0.02
+santamaria (14790000)
+  22 days, 2025-01-01 to 2026-12-05, latest 2.69 m, 24h 0.01
