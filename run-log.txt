@@ -1,7 +1,7 @@
-run: 2026-12-16T20:18Z (schedule)
+run: 2026-12-16T23:26Z (schedule)
 ANA login OK
 manaus (14990000)
-  31 days, 2025-01-01 to 2026-12-16, latest 16.74 m, 24h 0.16
+  31 days, 2025-01-01 to 2026-12-16, latest 16.75 m, 24h 0.17
 barcelos (14480002)
   30 days, 2025-01-01 to 2026-12-16, latest 3.31 m, 24h 0.07
 saogabriel (14330000)
