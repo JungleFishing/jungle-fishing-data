@@ -1,10 +1,12 @@
-run: 2026-12-17T17:13Z (schedule)
+run: 2026-12-17T21:14Z (schedule)
 ANA login OK
 manaus (14990000)
-  31 days, 2025-01-01 to 2026-12-17, latest 16.93 m, 24h 0.16
+    ANA busy (HTTP 503), retrying in 20s
+    ANA busy (HTTP 503), retrying in 60s
+  31 days, 2025-01-01 to 2026-12-17, latest 16.95 m, 24h 0.18
 barcelos (14480002)
   31 days, 2025-01-01 to 2026-12-17, latest 3.37 m, 24h 0.06
 saogabriel (14330000)
-  31 days, 2025-01-01 to 2026-12-17, latest 9.34 m, 24h -0.08
+  31 days, 2025-01-01 to 2026-12-17, latest 9.32 m, 24h -0.1
 santamaria (14790000)
-  31 days, 2025-01-01 to 2026-12-17, latest 2.77 m, 24h -0.04
+  30 days, 2025-01-01 to 2026-12-17, latest 2.77 m, 24h -0.04
