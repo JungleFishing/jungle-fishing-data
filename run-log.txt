@@ -1,10 +1,5 @@
-run: 2026-12-24T21:59Z (schedule)
-ANA login OK
-manaus (14990000)
-  31 days, 2025-01-01 to 2026-12-24, latest 18.27 m, 24h 0.14
-barcelos (14480002)
-  31 days, 2025-01-01 to 2026-12-24, latest 3.44 m, 24h -0.03
-saogabriel (14330000)
-  31 days, 2025-01-01 to 2026-12-24, latest 7.78 m, 24h -0.15
-santamaria (14790000)
-  23 days, 2025-01-01 to 2026-12-17, latest 2.77 m, 24h -0.04
+run: 2026-12-25T17:47Z (schedule)
+    ANA busy (HTTP 0), retrying in 20s
+    ANA busy (HTTP 0), retrying in 60s
+    ANA busy (HTTP 0), retrying in 180s
+ANA login failed (HTTP 0): {"_error": "<urlopen error [Errno 101] Network is unreachable>"}
