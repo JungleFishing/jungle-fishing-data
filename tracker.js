@@ -9,13 +9,13 @@
   if(!root||root.dataset.ready)return; root.dataset.ready='1';
   if(!document.querySelector('link[data-jf-font]')){var l=document.createElement('link');l.rel='stylesheet';l.href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap";l.setAttribute('data-jf-font','1');document.head.appendChild(l);}
   var st=document.createElement('style');st.textContent="\n  .jf-wt{--bg:#2f3a20;--panel:#252e1a;--line:#5b6448;--gold:#e0b54a;--cream:#f3ecd8;--ref:#9fb0c8;--muted:#9aa28a;\n    font-family:'Courier Prime','Courier New',monospace;color:var(--cream);background:var(--panel);\n    border:3px solid var(--line);padding:28px 32px 24px;max-width:1180px;margin:40px 0 24px;box-sizing:border-box}\n  .jf-wt *{box-sizing:border-box}\n  .jf-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}\n  .jf-tabs{display:flex;gap:18px;flex-wrap:wrap}\n  .jf-tab{background:none;border:0;padding:0 0 4px;font:700 15px/1 inherit;font-family:inherit;letter-spacing:.06em;\n    color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;text-transform:uppercase}\n  .jf-tab.on{color:var(--cream);border-color:var(--gold)}\n  .jf-live{font-weight:700;font-size:13px;letter-spacing:.12em;color:var(--muted);display:flex;align-items:center;gap:8px}\n  .jf-dot{width:8px;height:8px;border-radius:50%;background:var(--gold)}\n  @keyframes jfp{0%,100%{opacity:1}50%{opacity:.25}}\n  .jf-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:22px 0 6px}\n  .jf-stat .k{font-size:12px;letter-spacing:.14em;color:var(--muted);font-weight:700}\n  .jf-stat .v{font-size:30px;font-weight:700;margin-top:4px;line-height:1.1}\n  .jf-stat .v small{font-size:15px;color:var(--muted)}\n  .jf-stat.status .v{font-size:18px;color:var(--gold);text-transform:uppercase;letter-spacing:.04em}\n  .jf-chart svg{width:100%;height:auto;display:block}\n  .jf-legend{display:flex;gap:26px;flex-wrap:wrap;font-weight:700;font-size:13px;letter-spacing:.06em;margin-top:6px}\n  .jf-legend .a{color:var(--gold)} .jf-legend .b{color:var(--muted)}\n  .jf-map{margin-top:26px;border-top:1px solid #3a4430;padding-top:20px}\n  .jf-map-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}\n  .jf-map-head .k{font-size:12px;letter-spacing:.14em;color:var(--muted);font-weight:700}\n  .jf-map-head .t{font-size:16px;font-weight:700;color:var(--cream);letter-spacing:.04em;text-transform:uppercase}\n  .jf-map-blurb{font-size:14px;line-height:1.55;color:var(--cream);margin:6px 0 10px;max-width:70ch}\n  .jf-map svg{width:100%;height:auto;display:block}\n  .jf-map .pin{cursor:pointer}\n  .jf-map .pin:focus{outline:none}\n  .jf-map .pin:focus-visible .ring{stroke:var(--cream);stroke-width:2}\n  .jf-area{transition:opacity .35s ease}\n  @media (prefers-reduced-motion:reduce){.jf-area{transition:none}.jf-dot{animation:none}}\n  .jf-note{font-size:11px;color:var(--muted);margin-top:14px;letter-spacing:.04em}\n  @media(max-width:640px){.jf-wt{padding:20px 16px}.jf-tabs{flex-wrap:nowrap;overflow-x:auto;width:100%;gap:16px;padding-bottom:4px;scrollbar-width:none}.jf-tab{white-space:nowrap;font-size:13px}.jf-legend{gap:16px;font-size:12px}.jf-stats{grid-template-columns:1fr 1fr}.jf-stat.status{grid-column:1/-1}.jf-stat .v{font-size:24px}}\n";document.head.appendChild(st);
-  root.innerHTML="<div class=\"jf-wt\" id=\"jfWaterTracker\">\n  <div class=\"jf-top\">\n    <div class=\"jf-tabs\" id=\"jfTabs\"></div>\n    <div class=\"jf-live\"><span class=\"jf-dot\"></span><span id=\"jfUpdated\">LIVE</span></div>\n  </div>\n  <div class=\"jf-stats\">\n    <div class=\"jf-stat\"><div class=\"k\">RIVER LEVEL</div><div class=\"v\" id=\"jfLevel\">\u2013</div></div>\n    <div class=\"jf-stat\"><div class=\"k\">LAST 24 HRS</div><div class=\"v\" id=\"jfTrend\">\u2013</div></div>\n    <div class=\"jf-stat status\"><div class=\"k\">RIVER STATUS</div><div class=\"v\" id=\"jfStatus\">\u2013</div></div>\n  </div>\n  <div class=\"jf-chart\" id=\"jfChart\"></div>\n  <div class=\"jf-legend\"><span class=\"a\" id=\"jfLgA\">\u25ae 2026</span><span class=\"b\" id=\"jfLgB\">\u2504 2025</span></div>\n  <div class=\"jf-map\">\n    <div class=\"jf-map-head\"><div class=\"k\">COVERAGE AREA</div><div class=\"t\" id=\"jfMapTitle\">\u2013</div></div>\n    <p class=\"jf-map-blurb\" id=\"jfMapBlurb\"></p>\n    <div id=\"jfMap\"></div>\n  </div>\n  <div class=\"jf-note\" id=\"jfNote\">Source: Ag\u00eancia Nacional de \u00c1guas (ANA) gauge telemetry, daily average, updated every morning. Upper Rio Negro reads the Curicuriari gauge just below S\u00e3o Gabriel; lower Rio Branco reads Santa Maria do Boia\u00e7u. Map and coverage areas are approximate.</div>\n</div>";
+  root.innerHTML="<div class=\"jf-wt\" id=\"jfWaterTracker\">\n  <div class=\"jf-top\">\n    <div class=\"jf-tabs\" id=\"jfTabs\"></div>\n    <div class=\"jf-live\"><span class=\"jf-dot\"></span><span id=\"jfUpdated\">LIVE</span></div>\n  </div>\n  <div class=\"jf-stats\">\n    <div class=\"jf-stat\"><div class=\"k\">RIVER LEVEL</div><div class=\"v\" id=\"jfLevel\">\u2013</div></div>\n    <div class=\"jf-stat\"><div class=\"k\">LAST 24 HRS</div><div class=\"v\" id=\"jfTrend\">\u2013</div></div>\n    <div class=\"jf-stat status\"><div class=\"k\">RIVER STATUS</div><div class=\"v\" id=\"jfStatus\">\u2013</div></div>\n  </div>\n  <div class=\"jf-chart\" id=\"jfChart\"></div>\n  <div class=\"jf-legend\"><span class=\"a\" id=\"jfLgA\">\u25ae LAST 12 MONTHS</span><span class=\"b\" id=\"jfLgB\">\u2504 YEAR BEFORE</span></div>\n  <div class=\"jf-map\">\n    <div class=\"jf-map-head\"><div class=\"k\">COVERAGE AREA</div><div class=\"t\" id=\"jfMapTitle\">\u2013</div></div>\n    <p class=\"jf-map-blurb\" id=\"jfMapBlurb\"></p>\n    <div id=\"jfMap\"></div>\n  </div>\n  <div class=\"jf-note\" id=\"jfNote\">Source: Ag\u00eancia Nacional de \u00c1guas (ANA) gauge telemetry, daily average, updated every morning. Upper Rio Negro reads the Curicuriari gauge just below S\u00e3o Gabriel; lower Rio Branco reads Santa Maria do Boia\u00e7u. Map and coverage areas are approximate.</div>\n</div>";
 })();
 (function(){
   // ---- FALLBACK SNAPSHOT of ANA daily readings (every 5th day), used if data.json can't load ----
   // r = [month, day, level in m] this year, prev = last year; d24 = 24h change in m; asof = date of latest reading
   const DATA_URL='https://raw.githubusercontent.com/JungleFishing/jungle-fishing-data/main/data.json';
-  let AS_OF='', YEAR=2026;
+  
   const STATIONS = [
     {id:'barcelos', code:14480002, gauge:[-0.97,-62.93], region:'Middle Rio Negro', blurb:'Read from the Barcelos gauge. Covers the middle Rio Negro and the blackwater tributaries that feed it above and below town.', area:[[-0.25,-63.7],[0.15,-62.95],[-0.25,-62.2],[-0.95,-61.95],[-1.6,-62.25],[-1.55,-63.1],[-1.1,-63.75],[-0.6,-63.95]], name:'Rio Negro · Barcelos',
       r:[[1,1,3.25],[1,6,3.09],[1,11,2.98],[1,16,3.02],[1,21,3.49],[1,26,3.95],[1,31,4.39],[2,5,4.65],[2,10,4.7],[2,15,4.57],[2,20,4.17],[2,25,3.83],[3,2,3.68],[3,7,3.56],[3,12,3.35],[3,17,3.05],[3,22,3.24],[3,27,3.41],[4,1,3.5],[4,6,3.75],[4,11,4.29],[4,16,4.75],[4,21,5.03],[4,26,5.34],[5,1,5.57],[5,6,5.85],[5,11,5.95],[5,16,6.31],[5,21,6.74],[5,26,7.35],[5,31,7.94],[6,5,8.47],[6,10,8.92],[6,15,9.23],[6,20,9.39],[6,25,9.39],[6,30,9.4],[7,5,9.34],[7,10,9.26],[7,15,9.16],[8,1,8.18],[8,6,7.67],[8,11,7.09],[8,16,6.5],[8,21,5.83],[8,26,5.29],[8,31,4.94],[9,5,4.8],[9,10,4.67],[9,15,4.36],[9,20,4.03],[9,25,3.89],[9,30,3.88],[10,5,3.94],[10,10,4.03],[10,15,4.05],[10,20,4.02],[10,25,4.03],[10,30,3.93],[11,4,3.64]], d24:-0.06, asof:'2026-11-04',
@@ -36,12 +36,22 @@
   ];
   const dd=t=>Date.UTC(+t.slice(0,4),+t.slice(5,7)-1,+t.slice(8,10))/864e5;
   const fmt=t=>t?new Date(dd(t)*864e5).toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'}).toUpperCase():'';
-  function setTrend(s){ // weekly trend from the station's own readings
-    const iso=q=>`${YEAR}-${String(q[0]).padStart(2,'0')}-${String(q[1]).padStart(2,'0')}`;
-    const last=s.r[s.r.length-1], lt=dd(iso(last));
-    const wk=s.r.filter(q=>{const g=lt-dd(iso(q));return g>=5&&g<=9;}).sort((p,q)=>Math.abs(lt-dd(iso(p))-7)-Math.abs(lt-dd(iso(q))-7))[0];
-    if(!wk){s.note=s.note||'Latest reading';return;}
-    const ch=last[2]-wk[2],cm=Math.abs(ch*100).toFixed(0);
+  // Every gauge keeps one dated series: s.daily = [[absolute day number, level], ...].
+  // The chart always shows the 365 days up to END (gold) against the 365 before that
+  // (dashed), so nothing resets on January 1.
+  const SPAN=365; let END=0;
+  const iso=(y,q)=>`${y}-${String(q[0]).padStart(2,'0')}-${String(q[1]).padStart(2,'0')}`;
+  const dt=n=>new Date(n*864e5);
+  function cut(s){ // [days into the 12-month window, level]
+    s.r=s.daily.filter(q=>q[0]>END-SPAN&&q[0]<=END).map(q=>[q[0]-END+SPAN-1,q[1]]);
+    s.prev=s.daily.filter(q=>q[0]>END-2*SPAN&&q[0]<=END-SPAN).map(q=>[q[0]-END+2*SPAN-1,q[1]]);
+  }
+  function setTrend(s){ // weekly trend from the station's own readings, across New Year too
+    s.note='';s.sub='';
+    const last=s.daily[s.daily.length-1], ago=q=>last[0]-q[0];
+    const wk=s.daily.filter(q=>ago(q)>=5&&ago(q)<=9).sort((p,q)=>Math.abs(ago(p)-7)-Math.abs(ago(q)-7))[0];
+    if(!wk){s.note='Latest reading';return;}
+    const ch=last[1]-wk[1],cm=Math.abs(ch*100).toFixed(0);
     s.note=ch<=-0.15?'Dropping':ch>=0.15?'Rising':'Holding steady';
     s.sub=s.note==='Holding steady'?(cm==='0'?'No change from last week':`Within ${cm} cm of last week`):`${ch<0?'Down':'Up'} ${cm} cm over the last week`;
   }
@@ -67,42 +77,47 @@
     for(let i=0;i<n-1;i++){const h=dx[i]/3;d+=` C${p[i][0]+h},${p[i][1]+t[i]*h} ${p[i+1][0]-h},${p[i+1][1]-t[i+1]*h} ${p[i+1][0]},${p[i+1][1]}`;}
     return d;
   }
-  const DIM=[31,28,31,30,31,30,31,31,30,31,30,31];
-  const mf=([mo,d])=>mo-1+(d-1)/DIM[mo-1]-0.5; // fractional month index for x()
   const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
   function render(s){
     const nar=$('jfWaterTracker').clientWidth<640;
     W=nar?600:1100;H=nar?420:380;FS=nar?20:12;P={l:nar?62:46,r:20,t:24,b:nar?52:40};
-    window._jfCur=s; setTrend(s);
-    const vals=s.r.concat(s.prev).map(q=>q[2]);
+    window._jfCur=s; cut(s); setTrend(s); if(!s.r.length)return;
+    const vals=s.r.concat(s.prev).map(q=>q[1]);
     const span=Math.max(...vals)-Math.min(...vals),step=span>12?4:span>6?2:1;
     const lo=Math.floor((Math.min(...vals)-step/2)/step)*step,hi=Math.ceil((Math.max(...vals)+step/2)/step)*step;
-    const x=m=>P.l+(m+0.5)/12*(W-P.l-P.r), y=v=>P.t+(hi-v)/(hi-lo)*(H-P.t-P.b);
-    const pts=s.r.map(q=>[x(mf(q)),y(q[2])]), ppts=s.prev.map(q=>[x(mf(q)),y(q[2])]);
+    const x=n=>P.l+n/(SPAN-1)*(W-P.l-P.r), y=v=>P.t+(hi-v)/(hi-lo)*(H-P.t-P.b);
+    const pts=s.r.map(q=>[x(q[0]),y(q[1])]), ppts=s.prev.map(q=>[x(q[0]),y(q[1])]);
     let g='';
     for(let v=lo;v<=hi;v+=step){g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(v)}" y2="${y(v)}" stroke="#3a4430" stroke-width="1"/><text x="${P.l-8}" y="${y(v)+4}" text-anchor="end" fill="#9aa28a" font-size="${FS}">${v}m</text>`;}
-    MONTHS.forEach((m,i)=>g+=`<text x="${x(i)}" y="${H-14}" text-anchor="middle" fill="#9aa28a" font-size="${FS}" font-weight="700">${nar?m[0]:m}</text>`);
-    const line=mono(pts), pline=mono(ppts);
+    // month names centred on the part of each month that is in the window; a marker where the year turns
+    const first=END-SPAN+1;
+    for(let d=first;d<=END;){
+      const c=dt(d), next=Date.UTC(c.getUTCFullYear(),c.getUTCMonth()+1,1)/864e5, stop=Math.min(next-1,END), mo=c.getUTCMonth();
+      if(stop-d>=13)g+=`<text x="${x((d+stop)/2-first)}" y="${H-14}" text-anchor="middle" fill="#9aa28a" font-size="${FS}" font-weight="700">${nar?MONTHS[mo][0]:MONTHS[mo]}</text>`;
+      if(mo===0&&c.getUTCDate()===1&&d-first>=30&&END-d>=30)g+=`<line x1="${x(d-first)}" x2="${x(d-first)}" y1="${P.t}" y2="${H-P.b}" stroke="#5b6448" stroke-width="1.5" stroke-dasharray="3 5"/><text x="${x(d-first)+8}" y="${H-P.b-8}" fill="#9aa28a" font-size="${FS}" font-weight="700">${c.getUTCFullYear()}</text>`;
+      d=stop+1;
+    }
+    const line=mono(pts), pline=ppts.length>1?mono(ppts):'';
     const [tx,ty]=pts[pts.length-1];
-    $('jfChart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" font-family="Courier Prime,monospace" role="img" aria-label="${s.name} river level readings for ${YEAR}">
+    $('jfChart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" font-family="Courier Prime,monospace" role="img" aria-label="${s.name} river level, last 12 months against the 12 months before">
       ${g}
       <path d="${pline}" fill="none" stroke="#9fb0c8" stroke-width="${nar?3.5:3}" stroke-dasharray="4 7" stroke-linecap="round"/>
       <path d="${line}" fill="none" stroke="#e0b54a" stroke-width="${nar?5:4}" stroke-linecap="round" stroke-linejoin="round"/>
       <line x1="${tx}" x2="${tx}" y1="${P.t}" y2="${H-P.b}" stroke="#f3ecd8" stroke-width="1" opacity=".35"/>
       <circle cx="${tx}" cy="${ty}" r="11" fill="#e0b54a" opacity=".25"/>
       <circle cx="${tx}" cy="${ty}" r="6" fill="#e0b54a"/>
-      <text x="${tx+(nar?-14:14)}" y="${ty-16}" text-anchor="${nar?'end':'start'}" fill="#f3ecd8" font-size="${nar?22:14}" font-weight="700">${fmt(s.asof)}</text>
+      <text x="${tx-10}" y="${ty>P.t+(H-P.t-P.b)/2?P.t+FS+4:H-P.b-10}" text-anchor="end" fill="#f3ecd8" font-size="${nar?22:14}" font-weight="700">${fmt(s.asof)}</text>
     </svg>`;
 
-    const last=s.r[s.r.length-1], now=last[2], falling=s.d24<0;
-    const peak=s.r.reduce((m,q)=>q[2]>m[2]?q:m);
+    const last=s.r[s.r.length-1], now=last[1], falling=s.d24<0;
+    const peak=s.r.reduce((m,q)=>q[1]>m[1]?q:m);
     $('jfLevel').innerHTML=`${now.toFixed(2)}<small> m</small>`;
     $('jfTrend').innerHTML=typeof s.d24!=='number'?'–':`${Math.round(s.d24*100)===0?'■':falling?'▼':'▲'} ${Math.abs(s.d24*100).toFixed(0)}<small> cm</small>`;
-    const atPeak=peak===last;
+    const atPeak=peak===last, near=peak[1]-now<0.1;
     let st=s.note;
     const stale=Math.round((Date.now()/864e5)-dd(s.asof)); let sub=s.sub; if(stale>2)sub=(sub?sub+'. ':'')+`Gauge last reported ${fmt(s.asof).replace(/^(\w)(\w+)/,(m,a,b)=>a+b.toLowerCase())}`;
-    st+=` <small style="display:block;color:#9aa28a;font-size:13px;line-height:1.45;margin-top:6px;text-transform:none;letter-spacing:0">${sub?sub+'. ':''}${atPeak?`Highest of the ${YEAR} readings shown.`:`${(peak[2]-now).toFixed(1)} m below the ${YEAR} high shown (${peak[2].toFixed(1)} m, ${MN[peak[0]-1]}).`}</small>`;
+    st+=` <small style="display:block;color:#9aa28a;font-size:13px;line-height:1.45;margin-top:6px;text-transform:none;letter-spacing:0">${sub?sub+'. ':''}${atPeak?`Highest of the last 12 months.`:near?`Right at the 12-month high (${peak[1].toFixed(1)} m).`:`${(peak[1]-now).toFixed(1)} m below the 12-month high (${peak[1].toFixed(1)} m, ${MN[dt(first+peak[0]).getUTCMonth()]}).`}</small>`;
     $('jfStatus').innerHTML=st;
     document.querySelectorAll('.jf-tab').forEach(b=>b.classList.toggle('on',b.dataset.id===s.id));
     if(typeof renderMap==='function')renderMap(s);
@@ -168,6 +183,9 @@
   $('jfTabs').innerHTML=STATIONS.map(s=>`<button class="jf-tab" data-id="${s.id}">${s.name}</button>`).join('');
   $('jfTabs').addEventListener('click',e=>{const b=e.target.closest('.jf-tab');if(b)render(STATIONS.find(s=>s.id===b.dataset.id));});
   $('jfUpdated').textContent='GAUGE DATA · AS OF '+fmt(STATIONS.map(s=>s.asof).sort().pop());
+  const BASE=2026; // year of the fallback snapshot above
+  STATIONS.forEach(s=>{s.daily=s.prev.map(q=>[dd(iso(BASE-1,q)),q[2]]).concat(s.r.map(q=>[dd(iso(BASE,q)),q[2]]));});
+  END=Math.max(...STATIONS.map(s=>dd(s.asof)));
   render(STATIONS[0]);
 
   // ---- DAILY DATA: a GitHub job pulls ANA gauge telemetry every morning into data.json ----
@@ -176,15 +194,12 @@
     let latest='';
     STATIONS.forEach(s=>{const st=d.stations[s.id];if(st&&st.daily&&st.daily.length){const t=st.daily[st.daily.length-1][0];if(t>latest)latest=t;}});
     if(!latest)return;
-    const Y=+latest.slice(0,4), md=q=>[+q[0].slice(5,7),+q[0].slice(8,10),q[1]];
     STATIONS.forEach(s=>{
       const st=d.stations[s.id];if(!st||!st.daily||!st.daily.length)return;
-      const cur=st.daily.filter(q=>+q[0].slice(0,4)===Y).map(md), prv=st.daily.filter(q=>+q[0].slice(0,4)===Y-1).map(md);
-      if(!cur.length)return;
-      s.r=cur; s.prev=prv; s.asof=st.daily[st.daily.length-1][0];
-      s.d24=typeof st.d24==='number'?st.d24:null; s.note='';s.sub='';
+      s.daily=st.daily.map(q=>[dd(q[0]),q[1]]); s.asof=st.daily[st.daily.length-1][0];
+      s.d24=typeof st.d24==='number'?st.d24:null;
     });
-    YEAR=Y; $('jfLgA').textContent='▮ '+Y; $('jfLgB').textContent='┄ '+(Y-1);
+    END=dd(latest);
     $('jfUpdated').textContent='GAUGE DATA · AS OF '+fmt(latest);
     render(window._jfCur);
   }

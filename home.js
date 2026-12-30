@@ -9,7 +9,6 @@
   // (ids are in data.json: manaus, barcelos, saogabriel, santamaria).
   var STATION = 'barcelos';
   var LABEL = 'Rio Negro · Barcelos';
-  var DIM = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
   function day(t) { return Date.UTC(+t.slice(0, 4), +t.slice(5, 7) - 1, +t.slice(8, 10)) / 864e5; }
   function fmt(t) { return new Date(day(t) * 864e5).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }); }
 
@@ -53,24 +52,28 @@
     if (name) name.textContent = LABEL;
     var lines = document.querySelectorAll('.water-tracker_panel svg polyline');
     if (lines.length < 2) return;
-    var year = +m[m.length - 1][0].slice(0, 4);
-    // 460 x 170 box, ~36.6 px per month; height fits this gauge's range over both years
-    var v = m.filter(function (q) { return +q[0].slice(0, 4) >= year - 1; }).map(function (q) { return q[1]; });
+    // gold: the 365 days up to the latest reading. dashed: the 365 before that.
+    // 460 x 170 box; height fits this gauge's range over both years
+    var end = day(m[m.length - 1][0]), SPAN = 365;
+    var rows = m.map(function (q) { return [end - day(q[0]), q[1]]; }).filter(function (q) { return q[0] < 2 * SPAN; });
+    var v = rows.map(function (q) { return q[1]; });
     var lo = Math.min.apply(null, v), hi = Math.max.apply(null, v);
-    function x(t) { var mo = +t.slice(5, 7) - 1, d = +t.slice(8, 10); return 10.2 + (mo + (d - 1) / DIM[mo]) * 36.56; }
-    function y(v) { return 150 - (v - lo) / (hi - lo || 1) * 130; }
-    function pts(yr) {
-      var rows = m.filter(function (q) { return +q[0].slice(0, 4) === yr; });
-      var keep = rows.filter(function (q, i) { return i % 5 === 0 || i === rows.length - 1; });
-      return keep.map(function (q) { return x(q[0]).toFixed(1) + ',' + y(q[1]).toFixed(1); }).join(' ');
+    function pts(back) { // back = how many years ago the window ends
+      return rows.filter(function (q) { return Math.floor(q[0] / SPAN) === back; })
+        .filter(function (q, i, a) { return i % 5 === 0 || i === a.length - 1; })
+        .map(function (q) {
+          return (10.2 + (SPAN - 1 - (q[0] - back * SPAN)) / (SPAN - 1) * 438.7).toFixed(1) + ',' +
+            (150 - (q[1] - lo) / (hi - lo || 1) * 130).toFixed(1);
+        }).join(' ');
     }
-    var cur = pts(year), prev = pts(year - 1);
+    var cur = pts(0), prev = pts(1);
     if (cur) lines[0].setAttribute('points', cur);
     if (prev) lines[1].setAttribute('points', prev);
-    document.querySelectorAll('.water-tracker_panel .water-tracker_legend-item').forEach(function (el) {
-      if (/2026|▮/.test(el.textContent) && el.classList.contains('is-invert')) el.textContent = '▮ ' + year;
-      else if (/^\s*\d{4}\s*$/.test(el.textContent)) el.textContent = String(year - 1);
-    });
+    var range = document.querySelector('.water-tracker_panel .water-tracker_panel-range');
+    var mon = function (n) { return new Date(n * 864e5).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }); };
+    if (range) range.textContent = mon(end - SPAN + 2) + ' — ' + mon(end);
+    var lg = document.querySelectorAll('.water-tracker_panel .water-tracker_legend-item');
+    if (lg.length > 1) { lg[0].textContent = '▮ Last 12 months'; lg[1].textContent = 'Year before'; }
   }
 
   fetch(URL + '?h=' + Math.floor(Date.now() / 36e5))
